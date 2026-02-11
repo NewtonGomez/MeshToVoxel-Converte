@@ -2,7 +2,8 @@
 __pycache__/
 *.py[codz]
 *$py.class
-
+*.blend1
+path.txt
 # C extensions
 *.so
 
