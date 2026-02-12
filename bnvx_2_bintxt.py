@@ -18,6 +18,9 @@ def convertir_binvox_a_txt(ruta_archivo):
     nombre_base = os.path.splitext(ruta_archivo)[0]
     nombre_base = nombre_base.split("/")[1]
     nombre_salida = f"bintxt_samples/{nombre_base}.txt"
+
+    print(f"cant vox: {np.sum(matrix_int)}")
+
     try:
         with open(nombre_salida, 'w') as f:
             for slice_2d in matrix_int:
@@ -32,3 +35,4 @@ def convertir_binvox_a_txt(ruta_archivo):
 if __name__ == "__main__":
     for sample in os.listdir("bv_samples"):
         convertir_binvox_a_txt(f"bv_samples/{sample}")
+        break

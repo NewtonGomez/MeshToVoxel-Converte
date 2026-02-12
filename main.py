@@ -4,6 +4,20 @@ import os
 
 GRID_SIZE = 128
 
+def get_surface_matrix(voxel_matrix):
+
+    padded = np.pad(voxel_matrix, 1, mode='constant', constant_values=0)
+    
+    neighbors_sum = (
+        padded[:-2, 1:-1, 1:-1] + padded[2:, 1:-1, 1:-1] + # Eje X
+        padded[1:-1, :-2, 1:-1] + padded[1:-1, 2:, 1:-1] + # Eje Y
+        padded[1:-1, 1:-1, :-2] + padded[1:-1, 1:-1, 2:]   # Eje Z
+    )
+    
+    surface = (voxel_matrix == 1) & (neighbors_sum < 6)
+    
+    return surface.astype(int)
+
 def load_voxel_data(file_path, grid_size):
     try:
         with open(file_path, "r") as file:
@@ -97,6 +111,19 @@ if __name__ == "__main__":
             continue
 
         total_voxels = int(np.sum(data))
+
+        surface_matrix = get_surface_matrix(data)
+        surface_voxels_count = int(np.sum(surface_matrix)) 
+        output_surface_filename = f"{file_base_name}_surface.txt"
+        output_surface_path = os.path.join(output_dir, output_surface_filename)
+    
+        with open(output_surface_path, 'w') as f:
+            for layer in surface_matrix:
+                np.savetxt(f, layer, fmt='%d', delimiter=' ')
+                f.write("\n")
+                
+        print(f"   -> Archivo de superficie guardado: {output_surface_filename}")
+
         com = calculate_center_of_mass(data)
         surface_voxels_count = count_surface_voxels(data)
         bits_raw = GRID_SIZE**3 
