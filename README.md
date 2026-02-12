@@ -13,7 +13,7 @@ Es un trabajo académico para la materia **Nuevos Paradigmas Tecnológicos** del
 - Generar formatos de datos optimizados (BINTXT) para el análisis de momentos en 3D o entrenamiento de modelos.
 - Organizar y categorizar muestras de superficies y volúmenes para experimentación académica.
 
-## 📁 Estructura del Proyecto
+## Estructura del Proyecto
 
 ```
 ├── main.py                    # Script principal que coordina el pipeline 3D
